@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tudástár – Kertészkedés minden szezonra</title>
+  <meta name="description" content="Böngéssz kertészeti cikkeink között – szobanövényektől az erkélynövényekig, metszéstől az öntözésig. Mészáros Zsolt tudástára." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <style>
+    .filter-bar { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .cat-filter-btn {
+      font-family:var(--font-body); font-size:var(--sz-sm); font-weight:500;
+      padding:.5rem 1.2rem; border-radius:var(--r-xl); border:2px solid var(--clr-border);
+      background:var(--clr-white); color:var(--clr-brown); cursor:pointer; transition:all var(--tr);
+    }
+    .cat-filter-btn:hover { border-color:var(--clr-mid); color:var(--clr-mid); }
+    .cat-filter-btn.active { background:var(--clr-mid); color:var(--clr-white); border-color:var(--clr-mid); }
+    #tudastar-empty { text-align:center; padding:3rem; color:var(--clr-brown-lt); display:none; }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Fő navigáció">
+      <a href="index.html" class="nav__logo"><svg class="nav__logo-icon" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="19" fill="#E8F4E8"/><path d="M19 28C19 28 10 22 10 15C10 10.6 14.1 7 19 7C23.9 7 28 10.6 28 15C28 22 19 28 19 28Z" fill="#5A8A2E"/><path d="M19 28V18M19 18C19 18 14 14 12 11M19 18C19 18 24 14 26 11" stroke="#2D5016" stroke-width="1.5" stroke-linecap="round"/></svg><div class="nav__logo-text"><span class="nav__logo-title">Kertészkedés minden szezonra</span><span class="nav__logo-sub">Mészáros Zsolt</span></div></a>
+      <ul class="nav__menu"><li><a href="index.html" class="nav__link">Főoldal</a></li><li><a href="rolunk.html" class="nav__link">Rólam</a></li><li><a href="tudastar.html" class="nav__link">Tudástár</a></li><li><a href="galeria.html" class="nav__link">Galéria</a></li><li><a href="szolgaltatasok.html" class="nav__link">Tanácsadás</a></li><li><a href="kapcsolat.html" class="nav__link">Kapcsolat</a></li></ul>
+      <a href="kapcsolat.html" class="btn btn--primary nav__cta">Ingyenes konzultáció</a>
+      <button class="nav__toggle" aria-label="Menü megnyitása" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<nav class="nav__mobile"><a href="index.html" class="nav__link">Főoldal</a><a href="rolunk.html" class="nav__link">Rólam</a><a href="tudastar.html" class="nav__link">Tudástár</a><a href="galeria.html" class="nav__link">Galéria</a><a href="szolgaltatasok.html" class="nav__link">Tanácsadás</a><a href="kapcsolat.html" class="nav__link">Kapcsolat</a><a href="kapcsolat.html" class="btn btn--primary mt-4">Ingyenes konzultáció</a></nav>
+
+<main>
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero__content">
+        <nav class="breadcrumb" aria-label="Navigációs útvonal"><a href="index.html">Főoldal</a><span>/</span><span aria-current="page">Tudástár</span></nav>
+        <span class="page-hero__eyebrow">Tudástár</span>
+        <h1 class="page-hero__title">Minden, amit a kertészetről tudni kell</h1>
+        <p class="page-hero__desc">80+ cikk, útmutató és tipp – szobanövényektől a kerti dísznövényekig. Ingyen, érthetően, Mészáros Zsolttól.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <!-- Kereső -->
+      <div class="search-bar" style="margin-bottom:2.5rem">
+        <span class="search-bar__icon" aria-hidden="true">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input type="search" id="tudastar-search" placeholder="Keresés a cikkek között..." aria-label="Cikkek keresése" autocomplete="off" />
+      </div>
+
+      <!-- Szűrők -->
+      <div class="filter-bar" role="group" aria-label="Kategória szűrő">
+        <button class="cat-filter-btn active" data-cat="all">Összes</button>
+        <button class="cat-filter-btn" data-cat="szobanövények">🪴 Szobanövények</button>
+        <button class="cat-filter-btn" data-cat="kerti-disnövények">🌸 Kerti dísznövények</button>
+        <button class="cat-filter-btn" data-cat="erkély">🌺 Erkély és balkon</button>
+        <button class="cat-filter-btn" data-cat="metszés">✂️ Metszés</button>
+        <button class="cat-filter-btn" data-cat="öntözés">💧 Öntözés</button>
+        <button class="cat-filter-btn" data-cat="tápanyagok">🌱 Tápanyagok</button>
+        <button class="cat-filter-btn" data-cat="betegségek">🔍 Betegségek</button>
+        <button class="cat-filter-btn" data-cat="szezonális">🍂 Szezonális</button>
+      </div>
+
+      <!-- Cikkek rács -->
+      <div class="grid-3" id="articles-grid">
+
+        <article class="card article-card" data-category="szobanövények" data-title="Monstera gondozása otthon">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Monstera levél"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Szobanövények</span>
+            <h3 class="card__title">Monstera gondozása – így lesz igazán dúslevelű</h3>
+            <p class="card__excerpt">Miért maradnak el a lyukak a levelekről? Helyes fény, öntözés, tápanyagozás.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. ápr. 12.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="erkély" data-title="Nyár erkély növények hőség">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Virágos erkély"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Erkély és balkon</span>
+            <h3 class="card__title">Nyáron sem ég le az erkélyed – ezeket a növényeket válaszd</h3>
+            <p class="card__excerpt">Hőségálló erkélynövények, amelyek nem kívánnak állandó öntözést.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. már. 28.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="szezonális" data-title="Tavaszi kertészeti teendők naptár">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Tavaszi kert"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Szezonális</span>
+            <h3 class="card__title">Tavaszi kertészeti teendők – havi bontásban</h3>
+            <p class="card__excerpt">Februártól május elejéig pontosan mit és mikor kell csinálni a kertedben.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. feb. 15.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="öntözés" data-title="Öntözés szobanövények helyes">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Öntözés"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Öntözés</span>
+            <h3 class="card__title">Hogyan öntözd helyesen a szobanövényeket?</h3>
+            <p class="card__excerpt">Túlöntözés vagy szárazság – a két leggyakoribb hiba és hogyan kerüld el.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. jan. 30.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="metszés" data-title="Rózsa metszés mikor hogyan">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Rózsa metszés"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Metszés</span>
+            <h3 class="card__title">Rózsa metszése – mikor, mennyire és mivel?</h3>
+            <p class="card__excerpt">Tavaszi metszéstől a nyár végi formázásig: a teljes rozsametszés útmutató.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. márc. 5.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="betegségek" data-title="Levéltetvek ellen védekezés természetes">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Növénybetegség"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Betegségek</span>
+            <h3 class="card__title">Levéltetvek ellen természetes módszerekkel</h3>
+            <p class="card__excerpt">Vegyszer nélkül is legyőzheted a kártevőket. Bevált természetes receptek.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. ápr. 2.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="tápanyagok" data-title="Tápanyag hiány tünetek növény">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Növénytáp"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Tápanyagok</span>
+            <h3 class="card__title">Tápanyaghiány tünetei – hogyan ismerd fel?</h3>
+            <p class="card__excerpt">Sárga, barna vagy lilás levelek – ezek a tünetek pontos okot árulnak el.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. márc. 18.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="kerti-disnövények" data-title="Levendula gondozása kertben">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Levendula"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Kerti dísznövények</span>
+            <h3 class="card__title">Levendula gondozása – így éled túl a telet</h3>
+            <p class="card__excerpt">Téli előkészítéstől a tavaszi visszametszésig: minden, amit a levendulának kell.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. okt. 10.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+        <article class="card article-card" data-category="szobanövények" data-title="Fikus gondozás szobanövény levélhullás">
+          <div class="card__img img-placeholder" style="height:200px;" role="img" aria-label="Fikus"><svg width="40" height="40" fill="none" stroke="#A8C97F" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-6-8-12a8 8 0 0 1 16 0c0 6-8 12-8 12z"/></svg></div>
+          <div class="card__body">
+            <span class="card__tag">Szobanövények</span>
+            <h3 class="card__title">Fikus levélhullás – miért és mit tehetsz ellene?</h3>
+            <p class="card__excerpt">A fikus az egyik legérzékenyebb szobanövény. Megmutatom, hogyan kezelje.</p>
+          </div>
+          <div class="card__footer"><span class="card__meta">2024. jan. 12.</span><a href="cikk.html" class="card__link">Olvasd el <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </article>
+
+      </div>
+
+      <div id="tudastar-empty" role="status" aria-live="polite">
+        <p style="font-size:var(--sz-xl);margin-bottom:.5rem">🌱</p>
+        <p>Nem találtunk cikket erre a keresésre. Próbálj más kulcsszót!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hírlevél -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>Ne maradj le az újabb cikkekről!</h2>
+      <p>Havonta egyszer küldök friss kertészeti tippeket és útmutatókat.</p>
+      <form class="newsletter__form newsletter-form">
+        <input class="newsletter__input" type="email" placeholder="E-mail címed" required aria-label="E-mail cím"/>
+        <button type="submit" class="btn btn--primary">Feliratkozom</button>
+      </form>
+      <p class="newsletter__note">Bármikor leiratkozhatsz. <a href="adatvedelem.html" style="color:rgba(247,244,238,0.6)">Adatvédelmi tájékoztató</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><div class="footer-col__logo"><svg width="32" height="32" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="19" fill="rgba(90,138,46,0.3)"/><path d="M19 28C19 28 10 22 10 15C10 10.6 14.1 7 19 7C23.9 7 28 10.6 28 15C28 22 19 28 19 28Z" fill="#A8C97F"/></svg><span class="footer-col__logo-text">Kertészkedés minden szezonra</span></div><p class="footer-col__desc">Mészáros Zsolt kertészeti tanácsadó.</p><div class="footer-social"><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.27 8.27 0 0 0 4.84 1.55V6.79a4.85 4.85 0 0 1-1.07-.1z"/></svg></a></div></div>
+      <div class="footer-col"><h4>Navigáció</h4><ul><li><a href="index.html">Főoldal</a></li><li><a href="rolunk.html">Rólam</a></li><li><a href="tudastar.html">Tudástár</a></li><li><a href="galeria.html">Galéria</a></li><li><a href="szolgaltatasok.html">Tanácsadás</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></div>
+      <div class="footer-col"><h4>Kategóriák</h4><ul><li><a href="tudastar.html?kat=szobanövények">Szobanövények</a></li><li><a href="tudastar.html?kat=erkély">Erkély</a></li><li><a href="tudastar.html?kat=metszés">Metszés</a></li><li><a href="tudastar.html?kat=öntözés">Öntözés</a></li><li><a href="tudastar.html?kat=betegségek">Betegségek</a></li></ul></div>
+      <div class="footer-col"><h4>Jogi</h4><ul><li><a href="adatvedelem.html">Adatvédelem</a></li><li><a href="cookie.html">Cookie</a></li><li><a href="jogi-nyilatkozat.html">ÁSZF</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2024 Kertészkedés minden szezonra – Mészáros Zsolt.</span><span>🌿</span></div>
+  </div>
+</footer>
+<div class="cookie-banner" role="dialog" aria-label="Cookie tájékoztató"><p class="cookie-banner__title">🍪 Cookie-kat használunk</p><p class="cookie-banner__text">Weboldalunk cookie-kat használ. <a href="cookie.html">Részletek</a></p><div class="cookie-banner__actions"><button class="btn btn--primary btn--sm" data-cookie="accept">Mindent elfogadok</button><button class="btn btn--outline btn--sm" data-cookie="reject">Csak szükséges</button><button class="btn btn--outline btn--sm" data-cookie="settings">Beállítások</button></div></div>
+<div class="cookie-modal" role="dialog" aria-modal="true"><div class="cookie-modal__box"><h2 class="cookie-modal__title">Cookie beállítások</h2><div class="cookie-option"><div class="cookie-option__info"><h4>Szükséges</h4><p>Elengedhetetlen az oldal működéséhez.</p></div><label class="toggle"><input type="checkbox" checked disabled/><span class="toggle__track"></span></label></div><div class="cookie-option"><div class="cookie-option__info"><h4>Analitika</h4><p>Látogatási statisztikák.</p></div><label class="toggle"><input type="checkbox" id="cookie-analytics"/><span class="toggle__track"></span></label></div><div class="cookie-option"><div class="cookie-option__info"><h4>Marketing</h4><p>Hirdetések.</p></div><label class="toggle"><input type="checkbox" id="cookie-marketing"/><span class="toggle__track"></span></label></div><div style="display:flex;gap:.75rem;margin-top:1.5rem"><button class="btn btn--primary" data-cookie="save">Mentés</button><button class="btn btn--outline cookie-modal__close">Mégse</button></div></div></div>
+<script src="script.js"></script>
+</body>
+</html>
